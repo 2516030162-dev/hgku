@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Express - Đặt Đồ Ăn Nhanh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Fast<span>Food</span></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm món ăn bạn thích..." onkeyup="searchFood()">
+        </div>
+        <div class="cart-btn" onclick="toggleCart()">
+            🛒 Giỏ hàng (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-text">
+            <h2>Giảm Ngay 30% Cho Đơn Đầu Tiên</h2>
+            <p>Thức ăn nóng hổi - Giao hàng siêu tốc trong 15 phút</p>
+        </div>
+    </section>
+
+    <section class="categories">
+        <button class="cat-btn active" onclick="filterCategory('all')">Tất Cả</button>
+        <button class="cat-btn" onclick="filterCategory('burger')">Burger</button>
+        <button class="cat-btn" onclick="filterCategory('pizza')">Pizza</button>
+        <button class="cat-btn" onclick="filterCategory('drink')">Đồ Uống</button>
+    </section>
+
+    <main class="menu-grid" id="menuContainer">
+        </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="sidebar-header">
+            <h3>Giỏ Hàng Của Bạn</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-body" id="cartItems">
+            <p class="empty-msg">Giỏ hàng trống rỗng...</p>
+        </div>
+        <div class="sidebar-footer">
+            <div class="total-price">Tổng cộng: <span id="totalAmount">0đ</span></div>
+            <button class="btn-checkout" onclick="checkout()">Thanh Toán Ngay</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
